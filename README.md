@@ -4,6 +4,8 @@
 
 ![Status: proof of concept](https://img.shields.io/badge/status-proof%20of%20concept-blue) ![Tests: 48 passed, 1 skipped](https://img.shields.io/badge/tests-48%20passed%20%7C%201%20skipped-green) ![Data: synthetic examples](https://img.shields.io/badge/demo-synthetic%20data-lightgrey)
 
+[View the mobile-friendly project overview](AI-IT-Support-Mobile-Preview.png)
+
 ## Why I built it
 
 IT support often involves repeatedly gathering system information, checking policies and interpreting symptoms before a repair can be proposed. I wanted to explore how AI could make this workflow more efficient without giving a model unrestricted access to an endpoint.
@@ -65,7 +67,7 @@ This example was executed against the project's **synthetic test device**. No re
 
 **Interpretation:** missing DNS configuration is a possible contributor, not a confirmed root cause. The next step is to verify name resolution and network reachability. A repair request remains pending until explicitly authorized.
 
-[See the actual sanitized mock-gateway output and a second case →](docs/demo.md)
+[See the actual sanitized mock-gateway output and a second case →](demo.md)
 
 ## Testing and lessons learned
 
@@ -77,11 +79,10 @@ This example was executed against the project's **synthetic test device**. No re
 | Synthetic diagnostics | Returned validated metrics |
 | Synthetic repair request | Remained pending |
 
-The skipped test requires a local Unix socket capability unavailable in the test environment. Live production deployment, end-to-end remote access and broader enterprise acceptance are separate validation milestones. [Read the validation notes →](docs/validation.md)
+The skipped test requires a local Unix socket capability unavailable in the test environment. Live production deployment, end-to-end remote access and broader enterprise acceptance are separate validation milestones. [Read the validation notes →](validation.md)
 
 One important lesson: **automating data collection is not the same as automating safe diagnosis.** I found that repeated approvals can undermine the usefulness of the workflow, so I iterated toward limited, session-level authorization with separate repair approval and auditable decisions.
 
 ## Project status
 
 A working proof of concept, not a production remote-management platform. This public-facing portfolio contains an architecture overview, synthetic demonstration and validation summary only. Operational source, real infrastructure details, credentials, actual logs and deployment configurations are intentionally excluded.
-
